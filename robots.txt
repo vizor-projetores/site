@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vizorprojetores.com.br/sitemap.xml
