@@ -139,17 +139,27 @@
       background: radial-gradient(120% 90% at 20% 15%, var(--laranja-claro) 0%, var(--laranja) 55%, #F0471B 100%);
       box-shadow: 0 30px 60px -20px rgba(37, 42, 49, .35);
     }
+    .hero-card .cena {
+      position: absolute; right: 4%; bottom: 0; width: 54%;
+      aspect-ratio: 800 / 1161;
+    }
+    .hero-card .projetor {
+      position: relative; z-index: 1; width: 100%; height: auto;
+      filter: drop-shadow(0 24px 30px rgba(37, 42, 49, .35));
+    }
+    /* raios centralizados na lente do projetor (68% x 11,2% da foto) */
     .hero-card .raios {
-      position: absolute; width: 118%; right: -38%; bottom: -30%; opacity: .95;
-      animation: girar 90s linear infinite;
+      position: absolute; z-index: 0; width: 112%;
+      left: calc(68% - 56%); top: calc(11.2% - 38.6%);
+      opacity: .9; animation: girar 90s linear infinite;
     }
     @keyframes girar { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .hero-card .raios { animation: none; } }
     .hero-card .selo {
-      position: absolute; left: 28px; top: 28px; right: 28px;
+      position: absolute; z-index: 2; left: 28px; top: 28px; right: 28px;
       color: var(--grafite); font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.1;
     }
-    .hero-card .chips { position: absolute; left: 28px; bottom: 28px; display: grid; gap: 10px; }
+    .hero-card .chips { position: absolute; z-index: 2; left: 28px; bottom: 28px; display: grid; gap: 10px; justify-items: start; }
     .chip {
       display: inline-flex; align-items: center; gap: 10px; width: max-content;
       background: var(--offwhite); color: var(--grafite);
@@ -242,7 +252,7 @@
     /* ---------- Responsivo ---------- */
     @media (max-width: 980px) {
       .hero-grid, .incluido-grid { grid-template-columns: 1fr; gap: 48px; }
-      .hero-card { aspect-ratio: 16 / 11; max-width: 640px; }
+      .hero-card { aspect-ratio: 4 / 4.4; max-width: 520px; width: 100%; }
       .cards-4 { grid-template-columns: 1fr 1fr; }
       .cards-3, .passos { grid-template-columns: 1fr; }
     }
@@ -253,7 +263,10 @@
       .hero { padding: 40px 0 72px; background-size: 360px auto; }
       .hero p.sub { font-size: 18px; }
       .hero-cta .btn { width: 100%; }
-      .hero-card { aspect-ratio: 4 / 3.6; }
+      .hero-card { aspect-ratio: 4 / 5; }
+      .hero-card .chips { display: none; }
+      .hero-card .cena { width: 66%; right: 6%; }
+      .hero-card .raios { width: 100%; left: calc(68% - 50%); top: calc(11.2% - 34.4%); }
       .cards-4 { grid-template-columns: 1fr; }
       .incluido-box { padding: 28px 24px; }
       .cta-box { padding: 48px 28px; }
@@ -308,10 +321,13 @@
           </div>
         </div>
 
-        <div class="hero-card" aria-hidden="true">
-          <svg class="raios" viewBox="0 0 276.6 276.6" aria-hidden="true" style="color:#F5F4F0"><use href="#vz-sym"/></svg>
-          <div class="selo">Imagem nítida,<br>do início ao fim.</div>
-          <div class="chips">
+        <div class="hero-card">
+          <div class="selo" aria-hidden="true">Imagem nítida,<br>do início ao fim.</div>
+          <div class="cena">
+            <svg class="raios" viewBox="0 0 276.6 276.6" aria-hidden="true" style="color:#F5F4F0"><use href="#vz-sym"/></svg>
+            <img class="projetor" src="projetor.webp" width="800" height="1161" alt="Projetor da Vizor montado no tripé, pronto para a apresentação" fetchpriority="high">
+          </div>
+          <div class="chips" aria-hidden="true">
             <span class="chip"><i></i>Equipamento testado</span>
             <span class="chip"><i></i>Montagem no seu espaço</span>
             <span class="chip"><i></i>Suporte local</span>
