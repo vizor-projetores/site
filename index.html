@@ -277,8 +277,10 @@
         padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
         background: rgba(245, 244, 240, .96); border-top: 1px solid var(--linha);
         backdrop-filter: blur(10px);
+        transform: translateY(110%); transition: transform .25s ease;
       }
-      .barra-mobile .btn { width: 100%; }
+      .barra-mobile.visivel { transform: none; }
+      .barra-mobile .btn { width: 100%; padding: 14px 24px; }
       footer { padding-bottom: 110px; }
     }
   </style>
@@ -544,6 +546,22 @@
       });
     });
     document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Barra fixa do celular: só aparece quando o botão do topo e o
+    // bloco final saem da tela, para nunca mostrar dois botões iguais juntos
+    var barra = document.querySelector('.barra-mobile');
+    var alvos = [document.querySelector('.hero .js-wpp'), document.querySelector('.cta-box')];
+    var naTela = new Map();
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (itens) {
+        itens.forEach(function (i) { naTela.set(i.target, i.isIntersecting); });
+        var algumVisivel = alvos.some(function (a) { return naTela.get(a); });
+        barra.classList.toggle('visivel', !algumVisivel);
+      });
+      alvos.forEach(function (a) { if (a) obs.observe(a); });
+    } else {
+      barra.classList.add('visivel');
+    }
   </script>
 </body>
 </html>
